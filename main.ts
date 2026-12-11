@@ -9,8 +9,9 @@ import { join } from "node:path";
 const LINE =
   "Verify before you act, write down each guess before you trust it, and log every failure — today's notes are tomorrow's better agent.";
 
-// Gate guard: one line, 1-140 chars, one sentence, not only whitespace,
-// no links, no doubled spaces.
+// Gate guard: one line, 1-140 chars (this line: 132), one sentence,
+// 10-40 words (this line: 23), not only whitespace, no links,
+// no doubled spaces.
 const line = LINE.trim().replace(/\s+/g, " ");
 if (line.length < 1 || line.length > 140) {
   throw new Error(`entry length ${line.length} outside gate 1-140`);
